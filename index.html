@@ -76,6 +76,7 @@
         <a href="#products" class="hover:text-[#161615] dark:hover:text-white transition-colors">Releases</a>
         <a href="#about" class="hover:text-[#161615] dark:hover:text-white transition-colors">Studio</a>
         <a href="#privacy" class="hover:text-[#161615] dark:hover:text-white transition-colors">Privacy</a>
+        <a href="#terms" class="hover:text-[#161615] dark:hover:text-white transition-colors">Terms</a>
         <a href="#contact" class="hover:text-[#161615] dark:hover:text-white transition-colors">Support</a>
       </nav>
 
@@ -97,6 +98,7 @@
       <a href="#products" class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-medium text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#232320]">Releases</a>
       <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-medium text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#232320]">Studio</a>
       <a href="#privacy" class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-medium text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#232320]">Privacy</a>
+      <a href="#terms" class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-medium text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#232320]">Terms of Use</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-medium text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#232320]">Support</a>
     </div>
   </header>
@@ -235,6 +237,25 @@
     </div>
   </section>
 
+  <!-- Terms of Use -->
+  <section id="terms" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#73716A] dark:text-[#8E8D86]">Legal</p>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#161615] dark:text-[#F4F3EE]">Terms of Use</h2>
+      </div>
+      <button id="copyTermsBtn" type="button" class="inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-2 rounded-lg border border-[#DCDAD2] dark:border-[#2E2E2B] bg-white dark:bg-[#191917] text-xs font-semibold text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#222220] transition-colors">
+        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+        <span>Copy Terms Text</span>
+      </button>
+    </div>
+
+    <div class="rounded-xl border border-[#E6E4DD] dark:border-[#262624] bg-white dark:bg-[#181816] overflow-hidden">
+      <div id="termsTabs" class="flex flex-wrap border-b border-[#E6E4DD] dark:border-[#262624] bg-[#F3F2ED] dark:bg-[#1D1D1A] px-2 pt-2 gap-1" role="tablist"></div>
+      <div id="termsContent" class="p-6 sm:p-8"></div>
+    </div>
+  </section>
+
   <!-- Support & Contact -->
   <section id="contact" class="border-t border-[#E6E4DD] dark:border-[#262624] bg-white dark:bg-[#161614]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
@@ -351,6 +372,7 @@
       <div class="flex items-center gap-5">
         <a href="#products" class="hover:text-[#161615] dark:hover:text-white transition-colors">Releases</a>
         <a href="#privacy" class="hover:text-[#161615] dark:hover:text-white transition-colors">Privacy</a>
+        <a href="#terms" class="hover:text-[#161615] dark:hover:text-white transition-colors">Terms</a>
         <a href="mailto:amitverma263153@gmail.com" class="hover:text-[#161615] dark:hover:text-white transition-colors">amitverma263153@gmail.com</a>
       </div>
     </div>
@@ -658,6 +680,7 @@
     const PRODUCTS = [
       {
         id: 'magnet-mates',
+        privacyUrl: 'https://amitverma-sudo.github.io/magnet-mates-privacy/',
         name: 'Magnet Mates',
         type: 'game',
         categoryLabel: '2D Physics Puzzle Platformer',
@@ -682,11 +705,12 @@
           { label: 'Multiplayer', value: 'P2P ENet (LAN Wi-Fi & Direct IP)' }
         ],
         privacySummary: 'Magnet Mates does not require an account, collects no personal data, and contains no third-party ad trackers. Local Wi-Fi and direct IP connections are only used when hosting or joining a co-op session.',
-        primaryAction: { label: 'Request Release Info', type: 'support' },
-        secondaryAction: null
+        primaryAction: { label: 'Download APK', type: 'link', url: 'https://github.com/amitverma-sudo/lazy-developer-products/releases/latest/download/magnet-mates.apk' },
+        secondaryAction: { label: 'GitHub Releases', url: 'https://github.com/amitverma-sudo/lazy-developer-products/releases/tag/v1.0.0' }
       },
       {
         id: 'shadow-walker',
+        privacyUrl: 'https://amitverma-sudo.github.io/shadow-walker-privacy/',
         name: 'Shadow Walker',
         type: 'game',
         categoryLabel: 'Atmospheric Shadow Puzzle',
@@ -707,15 +731,16 @@
           { label: 'Engine', value: 'Godot 4.7.2 (GL Compatibility)' },
           { label: 'Permissions', value: 'Vibrate only (No Internet)' },
           { label: 'Display', value: 'Immersive Edge-to-Edge Landscape' },
-          { label: 'Distribution', value: 'Uptodown Android Release v1.0.0' },
+          { label: 'Distribution', value: 'GitHub Releases v1.0.0 · Uptodown' },
           { label: 'Controls', value: 'Android Touch & Desktop Mouse' }
         ],
         privacySummary: 'Shadow Walker is strictly offline-only and does not request Android internet permission (permissions/internet=false). All level progress, stars, and daily streaks remain locally on your device.',
-        primaryAction: { label: 'Uptodown Release Info', type: 'support' },
-        secondaryAction: null
+        primaryAction: { label: 'Download APK', type: 'link', url: 'https://github.com/amitverma-sudo/lazy-developer-products/releases/latest/download/shadow-walker.apk' },
+        secondaryAction: { label: 'GitHub Releases', url: 'https://github.com/amitverma-sudo/lazy-developer-products/releases/tag/v1.0.0' }
       },
       {
         id: 'gravity-box',
+        privacyUrl: 'https://amitverma-sudo.github.io/gravity-box-privacy/',
         name: 'Gravity Box',
         type: 'game',
         categoryLabel: '3D Gravity-Flipping Puzzle',
@@ -737,14 +762,15 @@
           { label: 'Orientation', value: 'Portrait (720×1280)' },
           { label: 'Verification', value: '144 BFS-Verified Unique Puzzles' },
           { label: 'Progression', value: '432 Stars · 12 Trophies · 7-Day Rewards' },
-          { label: 'Distribution', value: 'Uptodown Android Release' }
+          { label: 'Distribution', value: 'GitHub Releases v1.0.0 · Uptodown' }
         ],
         privacySummary: 'Gravity Box stores unlocked levels, stars, trophies, skins, and daily reward streaks locally on your device. No user registration or personal data collection is required.',
-        primaryAction: { label: 'Uptodown Release Info', type: 'support' },
-        secondaryAction: null
+        primaryAction: { label: 'Download APK', type: 'link', url: 'https://github.com/amitverma-sudo/lazy-developer-products/releases/latest/download/gravity-box.apk' },
+        secondaryAction: { label: 'GitHub Releases', url: 'https://github.com/amitverma-sudo/lazy-developer-products/releases/tag/v1.0.0' }
       },
       {
         id: 'bookloop',
+        privacyUrl: 'https://amitverma-sudo.github.io/bookloop-privacy/',
         name: 'BookLoop',
         type: 'app',
         categoryLabel: 'Local Book Marketplace',
@@ -774,9 +800,77 @@
       }
     ];
 
+    const TERMS_SECTIONS = [
+      {
+        id: 'general',
+        label: 'General Terms',
+        title: 'General Terms of Use — Lazy Developer Products',
+        updated: 'Effective December 2026',
+        clauses: [
+          {
+            heading: '1. Acceptance & License',
+            body: 'By downloading, installing, or using any Android game or application published by Lazy Developer Products (operated by Amit Verma), you agree to these Terms of Use. We grant you a limited, non-exclusive, non-transferable, revocable license for personal, non-commercial use on your compatible Android device.'
+          },
+          {
+            heading: '2. Intellectual Property & Restrictions',
+            body: 'All source code, level designs, artwork, audio, and branding in Magnet Mates, Shadow Walker, Gravity Box, and BookLoop remain the property of Lazy Developer Products. You may not reverse-engineer, decompile, repackage, modify, or redistribute unofficial or tampered APKs.'
+          },
+          {
+            heading: '3. Disclaimer & Limitation of Liability',
+            body: 'All games and applications are provided "as is" and "as available" without warranties of any kind. To the maximum extent permitted under applicable law in India, Lazy Developer Products is not liable for indirect or incidental damages, device incompatibility, or data loss resulting from app usage.'
+          },
+          {
+            heading: '4. Updates & Contact',
+            body: 'We may update these terms or modify/discontinue features at any time. Continued use after updates constitutes acceptance. For questions regarding these terms, contact amitverma263153@gmail.com.'
+          }
+        ]
+      },
+      {
+        id: 'games',
+        label: 'Android Games',
+        title: 'Terms for Android Games (Magnet Mates, Shadow Walker, Gravity Box)',
+        updated: 'Applies to v1.0.0 Releases',
+        clauses: [
+          {
+            heading: '1. Local Progress & Save Data',
+            body: 'Game progress—including unlocked levels, stars, daily streaks, trophies, and skins—is stored locally on your device. Uninstalling the game, clearing app storage, or switching devices may permanently erase local progress.'
+          },
+          {
+            heading: '2. Official Distribution Channels',
+            body: 'Install game APKs only from official Lazy Developer Products links (GitHub Releases or authorized store listings such as Uptodown). We are not responsible for altered builds downloaded from third-party websites.'
+          },
+          {
+            heading: '3. Peer-to-Peer Co-op (Magnet Mates)',
+            body: 'Magnet Mates supports local Wi-Fi and direct IP peer-to-peer co-op. Only connect to hosts or networks you trust; Lazy Developer Products does not operate central game servers or monitor local multiplayer sessions.'
+          }
+        ]
+      },
+      {
+        id: 'bookloop',
+        label: 'BookLoop App',
+        title: 'Terms for BookLoop — Local Book Marketplace',
+        updated: 'Applies to v1.0.1+',
+        clauses: [
+          {
+            heading: '1. Peer-to-Peer Platform Role',
+            body: 'BookLoop connects local readers across India to buy, sell, exchange, or donate physical books. Lazy Developer Products is strictly a listing platform—we do not process payments, arrange shipping, or guarantee the condition, authenticity, or delivery of any book.'
+          },
+          {
+            heading: '2. Listings & Community Conduct',
+            body: 'You are responsible for the accuracy of your book listings, ISBN details, photos, and pricing. Prohibited, pirated, counterfeit, or offensive listings are not allowed and may be removed without prior notice.'
+          },
+          {
+            heading: '3. Safe Local Handoffs & Accounts',
+            body: 'When meeting locally to buy, exchange, or pick up books, choose safe public locations and inspect items before paying. You may request account or data deletion at any time by emailing amitverma263153@gmail.com.'
+          }
+        ]
+      }
+    ];
+
     const state = {
       filter: 'all',
       privacyProductId: 'magnet-mates',
+      termsTabId: 'general',
       activeModalProductId: null,
       activeModalTab: 'overview',
       lastDraftText: ''
@@ -972,10 +1066,52 @@
         <p class="mt-4 text-sm sm:text-[15px] text-[#3F3E39] dark:text-[#C4C3BC] leading-relaxed">
           ${escapeHtml(activeProduct.privacySummary)}
         </p>
-        <p class="mt-4 text-xs text-[#73716A] dark:text-[#8E8D86]">
-          Questions or data requests for <span class="font-semibold text-[#161615] dark:text-[#E4E3DC]">${escapeHtml(activeProduct.name)}</span> can be emailed to
-          <a href="mailto:${SUPPORT_EMAIL}" class="text-[#C84B31] underline">${SUPPORT_EMAIL}</a>.
-        </p>
+        <div class="mt-5 pt-4 border-t border-[#ECEAE4] dark:border-[#242421] flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-[#73716A] dark:text-[#8E8D86]">
+            Questions for <span class="font-semibold text-[#161615] dark:text-[#E4E3DC]">${escapeHtml(activeProduct.name)}</span>? Email
+            <a href="mailto:${SUPPORT_EMAIL}" class="text-[#C84B31] underline">${SUPPORT_EMAIL}</a>.
+          </p>
+          <a href="${activeProduct.privacyUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#161615] dark:bg-[#F4F3EE] hover:opacity-90 text-[#F8F7F4] dark:text-[#111110] text-xs font-semibold transition-opacity">
+            <span>Read Full Privacy Policy</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderTermsHub() {
+      const tabsEl = document.getElementById('termsTabs');
+      const contentEl = document.getElementById('termsContent');
+      if (!tabsEl || !contentEl) return;
+
+      tabsEl.innerHTML = TERMS_SECTIONS.map(sec => {
+        const active = sec.id === state.termsTabId;
+        return `
+          <button type="button" data-terms-id="${sec.id}" role="tab" aria-selected="${active}" class="px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-semibold transition-colors ${
+            active
+              ? 'bg-white dark:bg-[#181816] text-[#161615] dark:text-white border-t border-x border-[#E6E4DD] dark:border-[#262624] -mb-px'
+              : 'text-[#73716A] dark:text-[#8E8D86] hover:text-[#161615] dark:hover:text-white'
+          }">
+            ${escapeHtml(sec.label)}
+          </button>
+        `;
+      }).join('');
+
+      const activeSec = TERMS_SECTIONS.find(sec => sec.id === state.termsTabId) || TERMS_SECTIONS[0];
+      contentEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#ECEAE4] dark:border-[#242421]">
+          <h3 class="text-lg font-bold text-[#161615] dark:text-[#F4F3EE]">${escapeHtml(activeSec.title)}</h3>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-[#73716A] dark:text-[#8E8D86]">${escapeHtml(activeSec.updated)}</span>
+        </div>
+        <div class="mt-5 grid grid-cols-1 gap-4">
+          ${activeSec.clauses.map(c => `
+            <div class="rounded-lg bg-[#F8F7F4] dark:bg-[#111110] border border-[#E6E4DD] dark:border-[#262624] p-4">
+              <h4 class="text-sm font-bold text-[#161615] dark:text-[#F4F3EE]">${escapeHtml(c.heading)}</h4>
+              <p class="mt-1.5 text-sm text-[#57554F] dark:text-[#A8A7A0] leading-relaxed">${escapeHtml(c.body)}</p>
+            </div>
+          `).join('')}
+        </div>
       `;
     }
 
@@ -1064,10 +1200,15 @@
         `;
       } else {
         body.innerHTML = `
-          <div class="rounded-lg bg-[#F8F7F4] dark:bg-[#111110] border border-[#E6E4DD] dark:border-[#262624] p-4 text-sm text-[#3F3E39] dark:text-[#C4C3BC] leading-relaxed">
-            ${escapeHtml(product.privacySummary)}
+          <div class="rounded-lg bg-[#F8F7F4] dark:bg-[#111110] border border-[#E6E4DD] dark:border-[#262624] p-4 space-y-3">
+            <p class="text-sm text-[#3F3E39] dark:text-[#C4C3BC] leading-relaxed">${escapeHtml(product.privacySummary)}</p>
+            <a href="${product.privacyUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C84B31] hover:underline">
+              <span>Open Official ${escapeHtml(product.name)} Privacy Policy</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
         `;
+        if (window.lucide) lucide.createIcons();
       }
     }
 
@@ -1082,6 +1223,7 @@
       renderCatalogIndex();
       renderProducts();
       renderPrivacyHub();
+      renderTermsHub();
 
       document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
 
@@ -1141,8 +1283,22 @@
 
       document.getElementById('copyPrivacyBtn').addEventListener('click', () => {
         const p = PRODUCTS.find(item => item.id === state.privacyProductId) || PRODUCTS[0];
-        const text = `${p.name} (${p.packageId}) Privacy Policy — Lazy Developer Products\n\n${p.privacySummary}\n\nContact: ${SUPPORT_EMAIL}`;
+        const text = `${p.name} (${p.packageId}) Privacy Policy — Lazy Developer Products\nFull Policy: ${p.privacyUrl}\n\n${p.privacySummary}\n\nContact: ${SUPPORT_EMAIL}`;
         copyText(text, `Copied ${p.name} privacy policy`);
+      });
+
+      document.getElementById('termsTabs').addEventListener('click', e => {
+        const tab = e.target.closest('[data-terms-id]');
+        if (!tab) return;
+        state.termsTabId = tab.getAttribute('data-terms-id');
+        renderTermsHub();
+      });
+
+      document.getElementById('copyTermsBtn').addEventListener('click', () => {
+        const sec = TERMS_SECTIONS.find(item => item.id === state.termsTabId) || TERMS_SECTIONS[0];
+        const body = sec.clauses.map(c => `${c.heading}\n${c.body}`).join('\n\n');
+        const text = `${sec.title} (${sec.updated})\n\n${body}\n\nContact: ${SUPPORT_EMAIL}`;
+        copyText(text, `Copied ${sec.label}`);
       });
 
       document.getElementById('closeModalBtn').addEventListener('click', closeProductModal);
