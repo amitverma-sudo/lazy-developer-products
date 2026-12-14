@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lazy Developer Products — Independent Android Studio</title>
+  <meta name="description" content="Lazy Developer Products is an independent Android studio by Amit Verma. Creators of Magnet Mates, Shadow Walker, Gravity Box, and BookLoop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#F8F7F4',
+            ink: '#161615',
+            accent: {
+              DEFAULT: '#C84B31',
+              hover: '#AE3C24',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+    .product-card {
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .product-card:hover {
+      transform: translateY(-2px);
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .toast-enter {
+      animation: toastSlide 180ms ease-out forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[#F8F7F4] text-[#161615] dark:bg-[#111110] dark:text-[#F4F3EE] antialiased selection:bg-[#C84B31] selection:text-white transition-colors duration-200">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-[#E6E4DD] dark:border-[#262624] bg-[#F8F7F4]/95 dark:bg-[#111110]/95 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-8 h-8 rounded-lg bg-[#161615] dark:bg-[#F4F3EE] text-[#F8F7F4] dark:text-[#111110] flex items-center justify-center font-mono text-xs font-semibold tracking-tighter">
+          LD
+        </span>
+        <span class="font-display font-bold text-sm sm:text-[15px] tracking-tight text-[#161615] dark:text-[#F4F3EE]">
+          Lazy Developer Products
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-[#57554F] dark:text-[#A1A09A]" aria-label="Primary">
+        <a href="#products" class="hover:text-[#161615] dark:hover:text-white transition-colors">Releases</a>
+        <a href="#about" class="hover:text-[#161615] dark:hover:text-white transition-colors">Studio</a>
+        <a href="#privacy" class="hover:text-[#161615] dark:hover:text-white transition-colors">Privacy</a>
+        <a href="#contact" class="hover:text-[#161615] dark:hover:text-white transition-colors">Support</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg border border-[#E6E4DD] dark:border-[#2A2A27] bg-white dark:bg-[#191917] text-[#57554F] dark:text-[#C4C3BC] hover:text-[#161615] dark:hover:text-white transition-colors">
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#161615] dark:bg-[#F4F3EE] text-[#F8F7F4] dark:text-[#111110] text-xs font-semibold hover:opacity-90 transition-opacity">
+          <span>Support</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 rounded-lg border border-[#E6E4DD] dark:border-[#2A2A27] bg-white dark:bg-[#191917] text-[#57554F] dark:text-[#C4C3BC]">
+          <i id="mobileMenuIcon" data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-[#E6E4DD] dark:border-[#262624] bg-white dark:bg-[#161614] px-4 py-3 space-y-1">
+      <a href="#products" class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-medium text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#232320]">Releases</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-medium text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#232320]">Studio</a>
+      <a href="#privacy" class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-medium text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#232320]">Privacy</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-medium text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#232320]">Support</a>
+    </div>
+  </header>
+
+  <!-- Editorial Hero -->
+  <section id="top" class="border-b border-[#E6E4DD] dark:border-[#262624]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#C84B31] font-medium">
+            Independent Android Studio · India
+          </p>
+          <h1 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#161615] dark:text-[#F4F3EE] leading-[1.1]">
+            Handcrafted Android puzzle games &amp; practical local software.
+          </h1>
+          <p class="mt-5 text-[15px] sm:text-base text-[#57554F] dark:text-[#A8A7A0] leading-relaxed max-w-xl">
+            Lazy Developer Products is a solo studio by <span class="font-medium text-[#161615] dark:text-white">Amit Verma</span>. We ship three native Android puzzle games built in Godot 4 and a peer-to-peer book marketplace built in Kotlin — tested on real phones, lightweight, and free of bloat.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#products" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C84B31] hover:bg-[#AE3C24] text-white text-sm font-semibold transition-colors">
+              <span>Browse Releases</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#DCDAD2] dark:border-[#2E2E2B] bg-white dark:bg-[#191917] hover:bg-[#F2F1EC] dark:hover:bg-[#222220] text-[#161615] dark:text-[#F4F3EE] text-sm font-semibold transition-colors">
+              <i data-lucide="mail" class="w-4 h-4 text-[#73716A]"></i>
+              <span>Contact Developer</span>
+            </a>
+            <a href="https://github.com/amitverma-sudo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium text-[#57554F] dark:text-[#A8A7A0] hover:text-[#161615] dark:hover:text-white transition-colors">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Release Directory Index -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl border border-[#E6E4DD] dark:border-[#262624] bg-white dark:bg-[#181816] overflow-hidden">
+            <div class="px-4 py-3 border-b border-[#E6E4DD] dark:border-[#262624] flex items-center justify-between bg-[#F3F2ED] dark:bg-[#1D1D1A]">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57554F] dark:text-[#A1A09A]">Active Catalog</span>
+              <span class="font-mono text-[11px] text-[#73716A] dark:text-[#888780]">4 Android Builds</span>
+            </div>
+            <div id="catalogIndex" class="divide-y divide-[#ECEAE4] dark:divide-[#242421]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Releases Section -->
+  <section id="products" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#73716A] dark:text-[#8E8D86]">Catalog</p>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#161615] dark:text-[#F4F3EE]">Games &amp; Applications</h2>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="inline-flex p-1 rounded-lg border border-[#E6E4DD] dark:border-[#262624] bg-[#F2F1EC] dark:bg-[#181816] self-start sm:self-auto" role="tablist" aria-label="Filter releases">
+        <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors bg-white dark:bg-[#262623] text-[#161615] dark:text-white shadow-sm">
+          All (4)
+        </button>
+        <button type="button" data-filter="game" class="filter-btn px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors text-[#57554F] dark:text-[#A1A09A] hover:text-[#161615] dark:hover:text-white">
+          Games (3)
+        </button>
+        <button type="button" data-filter="app" class="filter-btn px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors text-[#57554F] dark:text-[#A1A09A] hover:text-[#161615] dark:hover:text-white">
+          Apps (1)
+        </button>
+      </div>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="border-y border-[#E6E4DD] dark:border-[#262624] bg-white dark:bg-[#161614]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6">
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#C84B31] font-medium">About the Studio</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#161615] dark:text-[#F4F3EE]">
+            One developer, direct accountability.
+          </h2>
+          <p class="mt-4 text-[15px] text-[#57554F] dark:text-[#A8A7A0] leading-relaxed">
+            Lazy Developer Products started with a simple rule: build apps and games that open fast, respect device storage, and never get in the user's way. Everything here is designed, programmed, and tested on physical Android hardware by <span class="font-medium text-[#161615] dark:text-white">Amit Verma</span>.
+          </p>
+          <p class="mt-3 text-[15px] text-[#57554F] dark:text-[#A8A7A0] leading-relaxed">
+            Our three puzzle titles combine over 300 handcrafted, verified levels across physics, shadow geometry, and gravity mechanics, while BookLoop helps students and readers across India buy, sell, exchange, and donate physical books in their own neighborhood.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-xl border border-[#E6E4DD] dark:border-[#262624] bg-[#F8F7F4] dark:bg-[#111110] divide-y divide-[#E6E4DD] dark:divide-[#262624]">
+            <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="font-mono text-xs text-[#73716A] dark:text-[#8E8D86]">FOUNDER</span>
+              <span class="text-sm font-semibold text-[#161615] dark:text-[#F4F3EE]">Amit Verma (Solo Developer)</span>
+            </div>
+            <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="font-mono text-xs text-[#73716A] dark:text-[#8E8D86]">GAME ENGINE</span>
+              <span class="text-sm font-semibold text-[#161615] dark:text-[#F4F3EE]">Godot 4.7.2 (GL Compatibility)</span>
+            </div>
+            <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="font-mono text-xs text-[#73716A] dark:text-[#8E8D86]">APP STACK</span>
+              <span class="text-sm font-semibold text-[#161615] dark:text-[#F4F3EE]">Kotlin · Jetpack Compose · Firebase</span>
+            </div>
+            <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="font-mono text-xs text-[#73716A] dark:text-[#8E8D86]">TARGET PLATFORM</span>
+              <span class="text-sm font-semibold text-[#161615] dark:text-[#F4F3EE]">Android 7.0+ (arm64-v8a &amp; armeabi-v7a)</span>
+            </div>
+            <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="font-mono text-xs text-[#73716A] dark:text-[#8E8D86]">DISTRIBUTION</span>
+              <span class="text-sm font-semibold text-[#161615] dark:text-[#F4F3EE]">Direct Signed APK · Uptodown · GitHub Releases</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy & Policy Hub -->
+  <section id="privacy" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#73716A] dark:text-[#8E8D86]">Compliance</p>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#161615] dark:text-[#F4F3EE]">Privacy &amp; App Permissions</h2>
+      </div>
+      <button id="copyPrivacyBtn" type="button" class="inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-2 rounded-lg border border-[#DCDAD2] dark:border-[#2E2E2B] bg-white dark:bg-[#191917] text-xs font-semibold text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#222220] transition-colors">
+        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+        <span>Copy Policy Text</span>
+      </button>
+    </div>
+
+    <div class="rounded-xl border border-[#E6E4DD] dark:border-[#262624] bg-white dark:bg-[#181816] overflow-hidden">
+      <div id="privacyTabs" class="flex flex-wrap border-b border-[#E6E4DD] dark:border-[#262624] bg-[#F3F2ED] dark:bg-[#1D1D1A] px-2 pt-2 gap-1" role="tablist"></div>
+      <div id="privacyContent" class="p-6 sm:p-8"></div>
+    </div>
+  </section>
+
+  <!-- Support & Contact -->
+  <section id="contact" class="border-t border-[#E6E4DD] dark:border-[#262624] bg-white dark:bg-[#161614]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#C84B31] font-medium">Support</p>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#161615] dark:text-[#F4F3EE]">Direct Developer Contact</h2>
+            <p class="mt-2.5 text-sm sm:text-[15px] text-[#57554F] dark:text-[#A8A7A0] leading-relaxed">
+              For bug reports, store inquiries, APK download help, or BookLoop account and data requests, write directly to the studio support address.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E6E4DD] dark:border-[#262624] bg-[#F8F7F4] dark:bg-[#111110] divide-y divide-[#E6E4DD] dark:divide-[#262624]">
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-[#73716A] dark:text-[#8E8D86]">Support Email</p>
+                <a href="mailto:amitverma263153@gmail.com" class="block mt-0.5 text-sm font-semibold text-[#161615] dark:text-white hover:text-[#C84B31] truncate">
+                  amitverma263153@gmail.com
+                </a>
+              </div>
+              <button id="copyEmailBtn" type="button" class="px-3 py-1.5 rounded-md border border-[#DCDAD2] dark:border-[#2E2E2B] bg-white dark:bg-[#191917] text-xs font-semibold text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#222220] shrink-0 transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-[#73716A] dark:text-[#8E8D86]">Source &amp; Releases</p>
+                <a href="https://github.com/amitverma-sudo" target="_blank" rel="noopener noreferrer" class="block mt-0.5 text-sm font-semibold text-[#161615] dark:text-white hover:text-[#C84B31] truncate">
+                  github.com/amitverma-sudo
+                </a>
+              </div>
+              <a href="https://github.com/amitverma-sudo" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-md border border-[#DCDAD2] dark:border-[#2E2E2B] bg-white dark:bg-[#191917] text-xs font-semibold text-[#3F3E39] dark:text-[#D4D3CC] hover:bg-[#F2F1EC] dark:hover:bg-[#222220] shrink-0 transition-colors">
+                Open
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Support Form -->
+        <div class="lg:col-span-7">
+          <form id="supportForm" class="rounded-xl border border-[#E6E4DD] dark:border-[#262624] bg-[#F8F7F4] dark:bg-[#111110] p-6 sm:p-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="supportProduct" class="block text-xs font-semibold text-[#3F3E39] dark:text-[#D4D3CC] mb-1.5">Product</label>
+                <select id="supportProduct" class="w-full px-3 py-2.5 rounded-lg border border-[#DCDAD2] dark:border-[#2E2E2B] bg-white dark:bg-[#191917] text-sm text-[#161615] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#C84B31]">
+                  <option value="Magnet Mates">Magnet Mates (Game)</option>
+                  <option value="Shadow Walker">Shadow Walker (Game)</option>
+                  <option value="Gravity Box">Gravity Box (Game)</option>
+                  <option value="BookLoop">BookLoop (App)</option>
+                  <option value="General Studio Inquiry">General Studio Inquiry</option>
+                </select>
+              </div>
+              <div>
+                <label for="supportTopic" class="block text-xs font-semibold text-[#3F3E39] dark:text-[#D4D3CC] mb-1.5">Topic</label>
+                <select id="supportTopic" class="w-full px-3 py-2.5 rounded-lg border border-[#DCDAD2] dark:border-[#2E2E2B] bg-white dark:bg-[#191917] text-sm text-[#161615] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#C84B31]">
+                  <option value="Bug Report">Bug Report</option>
+                  <option value="Feature Suggestion">Feature Suggestion</option>
+                  <option value="Download / Install Help">Download / Install Help</option>
+                  <option value="Privacy / Account Request">Privacy / Account Request</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="supportName" class="block text-xs font-semibold text-[#3F3E39] dark:text-[#D4D3CC] mb-1.5">Your Name</label>
+              <input id="supportName" type="text" required placeholder="Enter your name" class="w-full px-3 py-2.5 rounded-lg border border-[#DCDAD2] dark:border-[#2E2E2B] bg-white dark:bg-[#191917] text-sm text-[#161615] dark:text-white placeholder:text-[#9A9891] focus:outline-none focus:ring-2 focus:ring-[#C84B31]" />
+            </div>
+
+            <div>
+              <label for="supportMessage" class="block text-xs font-semibold text-[#3F3E39] dark:text-[#D4D3CC] mb-1.5">Message</label>
+              <textarea id="supportMessage" rows="4" required placeholder="Include your Android device model or issue details..." class="w-full px-3 py-2.5 rounded-lg border border-[#DCDAD2] dark:border-[#2E2E2B] bg-white dark:bg-[#191917] text-sm text-[#161615] dark:text-white placeholder:text-[#9A9891] focus:outline-none focus:ring-2 focus:ring-[#C84B31] resize-y"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span class="font-mono text-[11px] text-[#73716A] dark:text-[#8E8D86]">To: amitverma263153@gmail.com</span>
+              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#161615] dark:bg-[#F4F3EE] hover:opacity-90 text-[#F8F7F4] dark:text-[#111110] text-sm font-semibold transition-opacity">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Prepare Support Email</span>
+              </button>
+            </div>
+
+            <div id="supportResult" class="hidden rounded-lg border border-emerald-300 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 p-4 space-y-3">
+              <div class="text-xs text-emerald-900 dark:text-emerald-200">
+                <p class="font-semibold">Support email draft prepared</p>
+                <p id="supportSubjectPreview" class="mt-0.5 font-mono text-[11px] opacity-90"></p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <a id="mailtoLaunchBtn" href="mailto:amitverma263153@gmail.com" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>Open in Mail App</span>
+                </a>
+                <button id="copyDraftBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-emerald-400 dark:border-emerald-800 bg-white dark:bg-[#181816] text-emerald-900 dark:text-emerald-200 text-xs font-semibold hover:bg-emerald-100/60 dark:hover:bg-[#222220] transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy Message</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E6E4DD] dark:border-[#262624] bg-[#F8F7F4] dark:bg-[#111110]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#73716A] dark:text-[#8E8D86]">
+      <div>
+        <span class="font-semibold text-[#161615] dark:text-[#E4E3DC]">Lazy Developer Products</span>
+        <span class="mx-2">·</span>
+        <span>© 2026 Amit Verma</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#products" class="hover:text-[#161615] dark:hover:text-white transition-colors">Releases</a>
+        <a href="#privacy" class="hover:text-[#161615] dark:hover:text-white transition-colors">Privacy</a>
+        <a href="mailto:amitverma263153@gmail.com" class="hover:text-[#161615] dark:hover:text-white transition-colors">amitverma263153@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop bg-black/55" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-white dark:bg-[#181816] border border-[#E6E4DD] dark:border-[#2A2A27] shadow-2xl">
+      <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-lg bg-white/95 dark:bg-[#181816]/95 border border-[#E6E4DD] dark:border-[#2E2E2B] text-[#3F3E39] dark:text-[#D4D3CC] flex items-center justify-center hover:bg-[#F2F1EC] dark:hover:bg-[#262623] transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div id="modalArtwork" class="aspect-[16/9] w-full overflow-hidden border-b border-[#E6E4DD] dark:border-[#262624]"></div>
+
+      <div class="p-6 sm:p-7">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span id="modalCategory" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#C84B31]"></span>
+          <span class="text-[#C8C6BE] dark:text-[#3A3A36]">·</span>
+          <span id="modalVersion" class="font-mono text-[11px] text-[#73716A] dark:text-[#8E8D86]"></span>
+          <span class="text-[#C8C6BE] dark:text-[#3A3A36]">·</span>
+          <span id="modalPlatform" class="font-mono text-[11px] text-[#73716A] dark:text-[#8E8D86]"></span>
+        </div>
+
+        <h3 id="modalTitle" class="text-2xl font-extrabold text-[#161615] dark:text-[#F4F3EE]"></h3>
+        <p id="modalTagline" class="mt-1.5 text-sm text-[#57554F] dark:text-[#A8A7A0] leading-relaxed"></p>
+
+        <!-- Modal Tabs -->
+        <div class="mt-5 flex border-b border-[#E6E4DD] dark:border-[#262624] gap-5">
+          <button type="button" data-modal-tab="overview" class="modal-tab-btn pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#C84B31] text-[#161615] dark:text-white">Features</button>
+          <button type="button" data-modal-tab="specs" class="modal-tab-btn pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#73716A] hover:text-[#161615] dark:text-[#8E8D86] dark:hover:text-white">Tech Specs</button>
+          <button type="button" data-modal-tab="privacy" class="modal-tab-btn pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#73716A] hover:text-[#161615] dark:text-[#8E8D86] dark:hover:text-white">Privacy</button>
+        </div>
+
+        <div id="modalTabBody" class="mt-4"></div>
+
+        <div class="mt-6 pt-5 border-t border-[#E6E4DD] dark:border-[#262624] flex flex-wrap items-center justify-between gap-3">
+          <button id="modalCopyPkgBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#DCDAD2] dark:border-[#2E2E2B] bg-[#F8F7F4] dark:bg-[#111110] text-xs font-mono text-[#3F3E39] dark:text-[#C4C3BC] hover:bg-[#F2F1EC] dark:hover:bg-[#222220] transition-colors">
+            <i data-lucide="package" class="w-3.5 h-3.5"></i>
+            <span id="modalPkgText"></span>
+          </button>
+
+          <div id="modalActionLinks" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 pointer-events-none"></div>
+
+  <script>
+    const SUPPORT_EMAIL = 'amitverma263153@gmail.com';
+
+    // Crisp, Watermark-Free Bespoke Vector Previews Matching Each Product's Real UI & Mechanics
+    const ARTWORK = {
+      'magnet-mates': `
+        <svg viewBox="0 0 800 500" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Magnet Mates gameplay preview">
+          <defs>
+            <linearGradient id="mm-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DCEEFF"/>
+              <stop offset="100%" stop-color="#F7F5EC"/>
+            </linearGradient>
+            <radialGradient id="mm-orange" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#FFB35C"/>
+              <stop offset="55%" stop-color="#F97316"/>
+              <stop offset="100%" stop-color="#C2410C"/>
+            </radialGradient>
+            <radialGradient id="mm-blue" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#60A5FA"/>
+              <stop offset="55%" stop-color="#2563EB"/>
+              <stop offset="100%" stop-color="#1D4ED8"/>
+            </radialGradient>
+            <linearGradient id="mm-portal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#6366F1"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#mm-sky)"/>
+          <!-- Subtle clouds -->
+          <g fill="#FFFFFF" opacity="0.8">
+            <rect x="70" y="75" width="110" height="24" rx="12"/>
+            <rect x="95" y="62" width="60" height="22" rx="11"/>
+            <rect x="590" y="64" width="130" height="24" rx="12"/>
+            <rect x="625" y="52" width="64" height="20" rx="10"/>
+          </g>
+          <!-- Left floating platform -->
+          <rect x="75" y="340" width="220" height="26" rx="8" fill="#78716C"/>
+          <rect x="75" y="330" width="220" height="16" rx="6" fill="#4D7C0F"/>
+          <!-- Right exit platform -->
+          <rect x="465" y="320" width="260" height="30" rx="8" fill="#78716C"/>
+          <rect x="465" y="310" width="260" height="16" rx="6" fill="#4D7C0F"/>
+          <!-- Bridge planks -->
+          <g fill="#B45309">
+            <rect x="305" y="344" width="28" height="8" rx="3"/>
+            <rect x="342" y="348" width="28" height="8" rx="3"/>
+            <rect x="379" y="346" width="28" height="8" rx="3"/>
+            <rect x="416" y="340" width="28" height="8" rx="3"/>
+          </g>
+          <path d="M295 342 Q378 368 465 332" fill="none" stroke="#92400E" stroke-width="2.5"/>
+          <!-- Carved stone EXIT portal -->
+          <g transform="translate(560, 152)">
+            <path d="M12 158 V58 A54 54 0 0 1 120 58 V158 Z" fill="#57534E"/>
+            <path d="M26 158 V62 A40 40 0 0 1 106 62 V158 Z" fill="url(#mm-portal)"/>
+            <ellipse cx="66" cy="95" rx="22" ry="38" fill="#E0F2FE" opacity="0.35"/>
+            <rect x="38" y="16" width="56" height="18" rx="4" fill="#292524"/>
+            <text x="66" y="29" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="1.5">EXIT</text>
+          </g>
+          <!-- Magnetic field arcs between balls -->
+          <path d="M248 228 C302 186, 362 192, 412 248" fill="none" stroke="#F97316" stroke-width="3" stroke-dasharray="7 6" opacity="0.85"/>
+          <path d="M248 242 C305 268, 360 278, 412 262" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="7 6" opacity="0.85"/>
+          <!-- +1 Orange Magnet Ball -->
+          <g transform="translate(215, 232)">
+            <circle r="44" fill="url(#mm-orange)" stroke="#9A3412" stroke-width="3"/>
+            <ellipse cx="-14" cy="-16" rx="12" ry="7" fill="#FFFFFF" opacity="0.45" transform="rotate(-25 -14 -16)"/>
+            <text x="0" y="9" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800">+1</text>
+          </g>
+          <!-- -1 Blue Magnet Ball -->
+          <g transform="translate(442, 258)">
+            <circle r="44" fill="url(#mm-blue)" stroke="#1E3A8A" stroke-width="3"/>
+            <ellipse cx="-14" cy="-16" rx="12" ry="7" fill="#FFFFFF" opacity="0.45" transform="rotate(-25 -14 -16)"/>
+            <text x="0" y="9" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800">-1</text>
+          </g>
+          <!-- Minimal HUD bar -->
+          <rect x="28" y="24" width="164" height="32" rx="8" fill="#161615" opacity="0.85"/>
+          <text x="42" y="44" fill="#F8F7F4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">WORLD 2 · SKY BRIDGES</text>
+        </svg>
+      `,
+      'shadow-walker': `
+        <svg viewBox="0 0 800 500" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shadow Walker gameplay preview">
+          <defs>
+            <linearGradient id="sw-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F5EBD6"/>
+              <stop offset="100%" stop-color="#E7D4B0"/>
+            </linearGradient>
+            <linearGradient id="sw-door" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FEF3C7"/>
+              <stop offset="100%" stop-color="#F59E0B"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#sw-bg)"/>
+          <!-- Light beam from Exit Door -->
+          <polygon points="560,260 660,260 440,500 220,500" fill="#FEF3C7" opacity="0.38"/>
+          <!-- Geometric cast shadows -->
+          <polygon points="180,310 300,310 215,435 95,435" fill="#785A32" opacity="0.28"/>
+          <polygon points="340,260 470,260 390,385 260,385" fill="#785A32" opacity="0.24"/>
+          <!-- Carved stone blocks -->
+          <g stroke="#8C6E46" stroke-width="2">
+            <!-- Block 1 (Start) -->
+            <rect x="165" y="270" width="120" height="44" rx="4" fill="#DEC89E"/>
+            <rect x="165" y="314" width="120" height="24" rx="2" fill="#C4AA7B"/>
+            <!-- Block 2 (Mid) -->
+            <rect x="330" y="232" width="136" height="42" rx="4" fill="#E3CFA9"/>
+            <rect x="330" y="274" width="136" height="24" rx="2" fill="#C4AA7B"/>
+            <!-- Block 3 (Exit Platform) -->
+            <rect x="520" y="246" width="175" height="44" rx="4" fill="#E6D3AE"/>
+            <rect x="520" y="290" width="175" height="28" rx="2" fill="#C4AA7B"/>
+          </g>
+          <!-- Arched Golden Exit Door -->
+          <g transform="translate(562, 118)">
+            <path d="M6 128 V48 A44 44 0 0 1 94 48 V128 Z" fill="#926C35"/>
+            <path d="M16 128 V50 A34 34 0 0 1 84 50 V128 Z" fill="url(#sw-door)"/>
+          </g>
+          <!-- Minimalist Walker Silhouette -->
+          <g transform="translate(222, 206)">
+            <circle cx="0" cy="8" r="9" fill="#231F1B"/>
+            <path d="M-11 20 C-10 17, 10 17, 11 20 L16 54 L-15 54 Z" fill="#231F1B"/>
+            <line x1="-5" y1="54" x2="-9" y2="66" stroke="#231F1B" stroke-width="4" stroke-linecap="round"/>
+            <line x1="6" y1="54" x2="11" y2="65" stroke="#231F1B" stroke-width="4" stroke-linecap="round"/>
+            <line x1="15" y1="14" x2="22" y2="64" stroke="#3F3428" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <!-- Minimal HUD -->
+          <rect x="28" y="24" width="174" height="32" rx="8" fill="#29221A" opacity="0.86"/>
+          <text x="42" y="44" fill="#F5EBD6" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">WORLD 4 · 100 LEVELS</text>
+        </svg>
+      `,
+      'gravity-box': `
+        <svg viewBox="0 0 800 500" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gravity Box puzzle board preview">
+          <defs>
+            <linearGradient id="gb-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ECEFF4"/>
+              <stop offset="100%" stop-color="#DCE2EC"/>
+            </linearGradient>
+            <radialGradient id="gb-portal" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#C4B5FD"/>
+              <stop offset="55%" stop-color="#4F46E5"/>
+              <stop offset="100%" stop-color="#1E1B4B"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#gb-bg)"/>
+          <!-- 3D Porcelain & Slate Board Frame -->
+          <rect x="210" y="76" width="380" height="360" rx="26" fill="#1E293B"/>
+          <rect x="210" y="66" width="380" height="356" rx="26" fill="#334155"/>
+          <rect x="226" y="82" width="348" height="324" rx="18" fill="#F8FAFC"/>
+          <!-- Grid Tiles (4x4) -->
+          <g fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2">
+            <rect x="242" y="98" width="72" height="68" rx="10"/>
+            <rect x="324" y="98" width="72" height="68" rx="10"/>
+            <rect x="406" y="98" width="72" height="68" rx="10"/>
+            <rect x="488" y="98" width="72" height="68" rx="10"/>
+            <rect x="242" y="176" width="72" height="68" rx="10"/>
+            <rect x="324" y="176" width="72" height="68" rx="10"/>
+            <rect x="406" y="176" width="72" height="68" rx="10"/>
+            <rect x="488" y="176" width="72" height="68" rx="10"/>
+            <rect x="242" y="254" width="72" height="68" rx="10"/>
+            <rect x="324" y="254" width="72" height="68" rx="10"/>
+            <rect x="406" y="254" width="72" height="68" rx="10"/>
+            <rect x="488" y="254" width="72" height="68" rx="10"/>
+            <rect x="242" y="332" width="72" height="62" rx="10"/>
+            <rect x="324" y="332" width="72" height="62" rx="10"/>
+            <rect x="406" y="332" width="72" height="62" rx="10"/>
+            <rect x="488" y="332" width="72" height="62" rx="10"/>
+          </g>
+          <!-- Swirling Galaxy Portal -->
+          <circle cx="278" cy="363" r="24" fill="url(#gb-portal)"/>
+          <circle cx="278" cy="363" r="14" fill="none" stroke="#E0E7FF" stroke-width="2" stroke-dasharray="6 4"/>
+          <!-- Golden Honeycomb Trap -->
+          <polygon points="360,190 378,200 378,220 360,230 342,220 342,200" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+          <polygon points="442,190 460,200 460,220 442,230 424,220 424,200" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+          <!-- Faceted Pink Ruby Spikes -->
+          <polygon points="524,188 544,230 504,230" fill="#F472B6" stroke="#BE185D" stroke-width="2"/>
+          <polygon points="278,108 298,150 258,150" fill="#F472B6" stroke="#BE185D" stroke-width="2"/>
+          <!-- Player Gravity Cube -->
+          <rect x="336" y="264" width="48" height="48" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2.5"/>
+          <rect x="346" y="274" width="28" height="28" rx="5" fill="#FCA5A5" opacity="0.35"/>
+          <!-- Floating Golden Key -->
+          <g transform="translate(442, 286)">
+            <circle cx="-10" cy="0" r="9" fill="none" stroke="#D97706" stroke-width="4"/>
+            <line x1="-1" y1="0" x2="18" y2="0" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+            <line x1="12" y1="0" x2="12" y2="8" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <!-- Metallic Goal Ring -->
+          <circle cx="524" cy="132" r="22" fill="none" stroke="#D97706" stroke-width="6"/>
+          <circle cx="524" cy="132" r="12" fill="#FEF3C7"/>
+          <!-- Top Pill -->
+          <rect x="28" y="24" width="184" height="32" rx="8" fill="#0F172A" opacity="0.88"/>
+          <text x="42" y="44" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">144 BFS-VERIFIED LEVELS</text>
+        </svg>
+      `,
+      'bookloop': `
+        <svg viewBox="0 0 800 500" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BookLoop Android app preview">
+          <rect width="800" height="500" fill="#EEF2EE"/>
+          <!-- Subtle geometric shelf lines -->
+          <line x1="60" y1="420" x2="740" y2="420" stroke="#D4DDD4" stroke-width="2"/>
+          <!-- Left stacked books graphic -->
+          <g transform="translate(95, 250)">
+            <rect x="0" y="112" width="150" height="34" rx="6" fill="#C84B31"/>
+            <rect x="14" y="122" width="60" height="6" rx="3" fill="#FDE68A" opacity="0.85"/>
+            <rect x="12" y="76" width="136" height="34" rx="6" fill="#2F6F4E"/>
+            <rect x="26" y="86" width="72" height="6" rx="3" fill="#D1FAE5" opacity="0.85"/>
+            <rect x="6" y="40" width="144" height="34" rx="6" fill="#334155"/>
+            <rect x="20" y="50" width="54" height="6" rx="3" fill="#E2E8F0" opacity="0.8"/>
+          </g>
+          <!-- Authentic Material 3 Android Phone Mockup -->
+          <g transform="translate(310, 42)">
+            <rect x="0" y="0" width="236" height="416" rx="28" fill="#18181B"/>
+            <rect x="10" y="10" width="216" height="396" rx="20" fill="#FAFAF8"/>
+            <!-- Status / App Header -->
+            <text x="26" y="44" fill="#161615" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800">BookLoop</text>
+            <rect x="150" y="28" width="60" height="20" rx="10" fill="#DCFCE7"/>
+            <text x="180" y="42" text-anchor="middle" fill="#166534" font-family="Inter, sans-serif" font-size="9" font-weight="700">INDIA</text>
+            <!-- Search + ISBN Bar -->
+            <rect x="24" y="60" width="188" height="32" rx="16" fill="#EFEFE9"/>
+            <text x="38" y="80" fill="#73716A" font-family="Inter, sans-serif" font-size="10">Search city, campus, ISBN...</text>
+            <rect x="180" y="66" width="24" height="20" rx="6" fill="#161615"/>
+            <path d="M186 71 V81 M190 71 V81 M194 71 V81 M198 71 V81" stroke="#FFFFFF" stroke-width="1.5"/>
+            <!-- Mode Chips -->
+            <rect x="24" y="104" width="44" height="22" rx="11" fill="#161615"/>
+            <text x="46" y="118" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="600">Buy</text>
+            <rect x="74" y="104" width="60" height="22" rx="11" fill="#E6E4DD"/>
+            <text x="104" y="118" text-anchor="middle" fill="#3F3E39" font-family="Inter, sans-serif" font-size="9" font-weight="600">Exchange</text>
+            <rect x="140" y="104" width="52" height="22" rx="11" fill="#E6E4DD"/>
+            <text x="166" y="118" text-anchor="middle" fill="#3F3E39" font-family="Inter, sans-serif" font-size="9" font-weight="600">Donate</text>
+            <!-- Listing Card 1 -->
+            <rect x="24" y="140" width="188" height="106" rx="12" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+            <rect x="34" y="152" width="52" height="78" rx="6" fill="#C84B31"/>
+            <rect x="42" y="164" width="36" height="5" rx="2" fill="#FFFFFF" opacity="0.85"/>
+            <rect x="42" y="174" width="24" height="4" rx="2" fill="#FDE68A" opacity="0.85"/>
+            <text x="98" y="168" fill="#161615" font-family="Inter, sans-serif" font-size="11" font-weight="700">Atomic Habits</text>
+            <text x="98" y="184" fill="#73716A" font-family="Inter, sans-serif" font-size="9">Near Campus · 1.2 km</text>
+            <text x="98" y="206" fill="#2F6F4E" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">₹180</text>
+            <rect x="98" y="214" width="56" height="16" rx="4" fill="#EEF2EE"/>
+            <text x="126" y="225" text-anchor="middle" fill="#2F6F4E" font-family="Inter, sans-serif" font-size="8" font-weight="700">EXCHANGE</text>
+            <!-- Listing Card 2 -->
+            <rect x="24" y="258" width="188" height="106" rx="12" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+            <rect x="34" y="270" width="52" height="78" rx="6" fill="#334155"/>
+            <rect x="42" y="282" width="36" height="5" rx="2" fill="#FFFFFF" opacity="0.85"/>
+            <rect x="42" y="292" width="28" height="4" rx="2" fill="#94A3B8" opacity="0.85"/>
+            <text x="98" y="286" fill="#161615" font-family="Inter, sans-serif" font-size="11" font-weight="700">Physics Vol. 1</text>
+            <text x="98" y="302" fill="#73716A" font-family="Inter, sans-serif" font-size="9">Local Pickup · Verified</text>
+            <text x="98" y="324" fill="#C84B31" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">FREE</text>
+            <rect x="98" y="332" width="48" height="16" rx="4" fill="#FEF2F2"/>
+            <text x="122" y="343" text-anchor="middle" fill="#C84B31" font-family="Inter, sans-serif" font-size="8" font-weight="700">DONATE</text>
+          </g>
+          <!-- Right detail pill -->
+          <rect x="582" y="130" width="150" height="64" rx="12" fill="#FFFFFF" stroke="#D4DDD4" stroke-width="1.5"/>
+          <text x="598" y="156" fill="#161615" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ML KIT ISBN</text>
+          <text x="598" y="176" fill="#57554F" font-family="Inter, sans-serif" font-size="11">Instant scan &amp; list</text>
+          <rect x="582" y="212" width="150" height="64" rx="12" fill="#FFFFFF" stroke="#D4DDD4" stroke-width="1.5"/>
+          <text x="598" y="238" fill="#2F6F4E" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ZERO FEES</text>
+          <text x="598" y="258" fill="#57554F" font-family="Inter, sans-serif" font-size="11">Direct local handoff</text>
+        </svg>
+      `
+    };
+
+    const PRODUCTS = [
+      {
+        id: 'magnet-mates',
+        name: 'Magnet Mates',
+        type: 'game',
+        categoryLabel: '2D Physics Puzzle Platformer',
+        version: 'v1.0.0',
+        platform: 'Android · Landscape',
+        packageId: 'com.magnetmates.game',
+        engine: 'Godot 4 (GDScript)',
+        tagline: 'Control two magnet spheres (+1 Orange and -1 Blue) to attract, repel, and cross 60 physics-based puzzle stages.',
+        highlights: ['60 Levels · 6 Worlds', '1P Solo & P2P Co-op', 'Godot 4'],
+        features: [
+          '60 handcrafted levels across 6 worlds: Sunny Meadows, Sky Bridges, Laser Canyon, Twin Towers, Polarity Peaks, and Master Vault.',
+          'Dual-polarity magnetic physics: pull together across gaps or repel to launch past hazards toward stone-arch EXIT portals.',
+          'Play solo or team up via peer-to-peer LAN/Wi-Fi discovery and Direct IP co-op.',
+          'Procedural 16-bit PCM sound effects and looping background audio built into a compact Android package.'
+        ],
+        specs: [
+          { label: 'Package ID', value: 'com.magnetmates.game' },
+          { label: 'Engine', value: 'Godot 4 (GL Compatibility)' },
+          { label: 'Display', value: '1280×720 Sensor Landscape' },
+          { label: 'Android API', value: 'minSdk 24 · targetSdk 36' },
+          { label: 'ABIs', value: 'arm64-v8a & armeabi-v7a' },
+          { label: 'Multiplayer', value: 'P2P ENet (LAN Wi-Fi & Direct IP)' }
+        ],
+        privacySummary: 'Magnet Mates does not require an account, collects no personal data, and contains no third-party ad trackers. Local Wi-Fi and direct IP connections are only used when hosting or joining a co-op session.',
+        primaryAction: { label: 'Request Release Info', type: 'support' },
+        secondaryAction: null
+      },
+      {
+        id: 'shadow-walker',
+        name: 'Shadow Walker',
+        type: 'game',
+        categoryLabel: 'Atmospheric Shadow Puzzle',
+        version: 'v1.0.0',
+        platform: 'Android · Offline-Only',
+        packageId: 'com.shadowwalker.game',
+        engine: 'Godot 4.7.2',
+        tagline: 'Cross carved-stone courtyards on warm parchment stages where geometric shadows define every route to the Exit Door.',
+        highlights: ['100 Levels · 300 Stars', 'Daily Puzzle & Streak', 'Zero Internet Needed'],
+        features: [
+          '100 handcrafted puzzle levels across 10 worlds with 300 collectible stars.',
+          'Warm parchment aesthetic with carved-stone Start/Exit blocks and crisp geometric shadow clipping.',
+          'Daily Puzzle mode with streak tracking plus an interactive 3-step tutorial on Level 1.',
+          '16-second looping ambient harp and piano BGM, haptic feedback, and zero network permissions.'
+        ],
+        specs: [
+          { label: 'Package ID', value: 'com.shadowwalker.game' },
+          { label: 'Engine', value: 'Godot 4.7.2 (GL Compatibility)' },
+          { label: 'Permissions', value: 'Vibrate only (No Internet)' },
+          { label: 'Display', value: 'Immersive Edge-to-Edge Landscape' },
+          { label: 'Distribution', value: 'Uptodown Android Release v1.0.0' },
+          { label: 'Controls', value: 'Android Touch & Desktop Mouse' }
+        ],
+        privacySummary: 'Shadow Walker is strictly offline-only and does not request Android internet permission (permissions/internet=false). All level progress, stars, and daily streaks remain locally on your device.',
+        primaryAction: { label: 'Uptodown Release Info', type: 'support' },
+        secondaryAction: null
+      },
+      {
+        id: 'gravity-box',
+        name: 'Gravity Box',
+        type: 'game',
+        categoryLabel: '3D Gravity-Flipping Puzzle',
+        version: 'v1.0.0',
+        platform: 'Android · Portrait',
+        packageId: 'com.gravitybox.puzzle',
+        engine: 'Godot 4',
+        tagline: 'Shift gravity across a 3D porcelain puzzle board with galaxy portals, golden honeycomb traps, ruby spikes, and locked goals.',
+        highlights: ['144 Verified Levels', '432 Stars & 12 Trophies', '7-Day Rewards & Skins'],
+        features: [
+          '144 unique BFS-verified levels across 6 worlds (432 collectible stars) with mathematically guaranteed solutions.',
+          'Tactile 3D board elements: swirling galaxy Portals, 7-cell Golden Honeycomb traps, faceted ruby Spikes, floating Golden Keys, and Toggle Spikes.',
+          'Includes 7-day Daily Rewards with a Day 7 Grand Bonus, 12 Trophies & Stats tracking, 3D Skins, and a 3-hint assist system.',
+          'One-handed 720×1280 portrait layout with horizontal swipe level selection.'
+        ],
+        specs: [
+          { label: 'Package ID', value: 'com.gravitybox.puzzle' },
+          { label: 'Engine', value: 'Godot 4' },
+          { label: 'Orientation', value: 'Portrait (720×1280)' },
+          { label: 'Verification', value: '144 BFS-Verified Unique Puzzles' },
+          { label: 'Progression', value: '432 Stars · 12 Trophies · 7-Day Rewards' },
+          { label: 'Distribution', value: 'Uptodown Android Release' }
+        ],
+        privacySummary: 'Gravity Box stores unlocked levels, stars, trophies, skins, and daily reward streaks locally on your device. No user registration or personal data collection is required.',
+        primaryAction: { label: 'Uptodown Release Info', type: 'support' },
+        secondaryAction: null
+      },
+      {
+        id: 'bookloop',
+        name: 'BookLoop',
+        type: 'app',
+        categoryLabel: 'Local Book Marketplace',
+        version: 'v1.0.1',
+        platform: 'Android · India',
+        packageId: 'com.bookloop.app',
+        engine: 'Kotlin · Jetpack Compose',
+        tagline: 'Buy, sell, exchange, or donate physical books locally by city, locality, and campus across India with ISBN barcode scanning.',
+        highlights: ['Buy · Sell · Exchange · Donate', 'ML Kit ISBN Scanner', 'Kotlin & Material 3'],
+        features: [
+          'Peer-to-peer local discovery by city, locality, and college campus across India with zero middleman fees.',
+          'Instant ISBN barcode scanning via ML Kit to list physical books in seconds.',
+          'Native Material 3 interface built with Kotlin and Jetpack Compose, supporting Google Sign-In and email authentication.',
+          'Coarse location matching (GeoFire) and lightweight Cloudinary photo uploads for nearby book handoffs.'
+        ],
+        specs: [
+          { label: 'Package ID', value: 'com.bookloop.app' },
+          { label: 'Tech Stack', value: 'Kotlin 2.2 · Jetpack Compose (Material 3)' },
+          { label: 'Backend', value: 'Firebase Auth, Firestore & App Check' },
+          { label: 'Capabilities', value: 'ML Kit ISBN Scanner · GeoFire Coarse Location' },
+          { label: 'Android API', value: 'minSdk 24 · targetSdk 37' },
+          { label: 'Distribution', value: 'Signed APK v1.0.1 (Web & GitHub Releases)' }
+        ],
+        privacySummary: 'BookLoop uses Firebase Authentication (Email or Google Sign-In) for accounts, coarse location via GeoFire to show nearby books without precise GPS tracking, and Cloudinary for uploaded book photos. Request account or data deletion anytime via amitverma263153@gmail.com.',
+        primaryAction: { label: 'Download App', type: 'link', url: 'https://bookloop-1d26a.web.app' },
+        secondaryAction: { label: 'GitHub Releases', url: 'https://github.com/amitverma-sudo/bookloop-app' }
+      }
+    ];
+
+    const state = {
+      filter: 'all',
+      privacyProductId: 'magnet-mates',
+      activeModalProductId: null,
+      activeModalTab: 'overview',
+      lastDraftText: ''
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('ldp_theme'); } catch (e) {}
+      document.documentElement.classList.toggle('dark', saved === 'dark');
+      syncThemeIcon();
+    }
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const iconEl = document.getElementById('themeIcon');
+      if (iconEl) {
+        iconEl.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('ldp_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeIcon();
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      container.innerHTML = `
+        <div class="toast-enter pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#161615] dark:bg-[#F4F3EE] text-[#F8F7F4] dark:text-[#111110] text-xs font-medium shadow-lg">
+          <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-700 shrink-0"></i>
+          <span>${escapeHtml(message)}</span>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { container.innerHTML = ''; }, 2600);
+    }
+
+    function renderCatalogIndex() {
+      const el = document.getElementById('catalogIndex');
+      if (!el) return;
+      el.innerHTML = PRODUCTS.map(p => `
+        <button type="button" data-open-modal="${p.id}" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F8F7F4] dark:hover:bg-[#1F1F1C] transition-colors">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-semibold text-[#161615] dark:text-[#F4F3EE]">${escapeHtml(p.name)}</span>
+              <span class="font-mono text-[10px] uppercase px-1.5 py-0.5 rounded bg-[#F2F1EC] dark:bg-[#262623] text-[#57554F] dark:text-[#A1A09A]">${p.type === 'game' ? 'Game' : 'App'}</span>
+            </div>
+            <p class="mt-0.5 font-mono text-[11px] text-[#73716A] dark:text-[#8E8D86] truncate">${escapeHtml(p.packageId)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-mono text-[11px] text-[#57554F] dark:text-[#A1A09A]">${escapeHtml(p.version)}</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#9A9891]"></i>
+          </div>
+        </button>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) return;
+
+      const filtered = PRODUCTS.filter(p => state.filter === 'all' || p.type === state.filter);
+
+      grid.innerHTML = filtered.map(product => {
+        const highlightsHtml = product.highlights.map(h => `
+          <span class="px-2.5 py-1 rounded-md bg-[#F3F2ED] dark:bg-[#22221F] text-[#3F3E39] dark:text-[#C4C3BC] text-[11px] font-medium">${escapeHtml(h)}</span>
+        `).join('');
+
+        const actionBtn = product.primaryAction.type === 'link'
+          ? `<a href="${product.primaryAction.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#C84B31] hover:bg-[#AE3C24] text-white text-xs font-semibold transition-colors">
+               <span>${escapeHtml(product.primaryAction.label)}</span>
+               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+             </a>`
+          : `<button type="button" data-open-support="${product.id}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#161615] dark:bg-[#F4F3EE] hover:opacity-90 text-[#F8F7F4] dark:text-[#111110] text-xs font-semibold transition-opacity">
+               <span>${escapeHtml(product.primaryAction.label)}</span>
+               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+             </button>`;
+
+        return `
+          <article class="product-card flex flex-col rounded-xl border border-[#E6E4DD] dark:border-[#262624] bg-white dark:bg-[#181816] overflow-hidden hover:border-[#CFCBC0] dark:hover:border-[#3A3A36] hover:shadow-md">
+            <div class="aspect-[16/10] w-full overflow-hidden border-b border-[#E6E4DD] dark:border-[#262624] cursor-pointer" data-open-modal="${product.id}">
+              ${ARTWORK[product.id]}
+            </div>
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+                <span class="uppercase tracking-wider font-semibold text-[#C84B31]">${product.type === 'game' ? 'Android Game' : 'Android App'} · ${escapeHtml(product.version)}</span>
+                <span class="text-[#73716A] dark:text-[#8E8D86]">${escapeHtml(product.engine)}</span>
+              </div>
+
+              <h3 class="mt-2 text-xl font-extrabold text-[#161615] dark:text-[#F4F3EE]">${escapeHtml(product.name)}</h3>
+              <p class="mt-2 text-sm text-[#57554F] dark:text-[#A8A7A0] leading-relaxed flex-1">
+                ${escapeHtml(product.tagline)}
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                ${highlightsHtml}
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-[#ECEAE4] dark:border-[#242421] flex flex-wrap items-center justify-between gap-2.5">
+                <button type="button" data-open-modal="${product.id}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#DCDAD2] dark:border-[#2E2E2B] bg-[#F8F7F4] dark:bg-[#111110] hover:bg-[#F2F1EC] dark:hover:bg-[#222220] text-[#161615] dark:text-[#F4F3EE] text-xs font-semibold transition-colors">
+                  <span>View Details</span>
+                </button>
+                ${actionBtn}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setFilter(filter) {
+      state.filter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === filter;
+        btn.className = active
+          ? 'filter-btn px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors bg-white dark:bg-[#262623] text-[#161615] dark:text-white shadow-sm'
+          : 'filter-btn px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors text-[#57554F] dark:text-[#A1A09A] hover:text-[#161615] dark:hover:text-white';
+      });
+      renderProducts();
+    }
+
+    function renderPrivacyHub() {
+      const tabsEl = document.getElementById('privacyTabs');
+      const contentEl = document.getElementById('privacyContent');
+      if (!tabsEl || !contentEl) return;
+
+      tabsEl.innerHTML = PRODUCTS.map(p => {
+        const active = p.id === state.privacyProductId;
+        return `
+          <button type="button" data-privacy-id="${p.id}" role="tab" aria-selected="${active}" class="px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-semibold transition-colors ${
+            active
+              ? 'bg-white dark:bg-[#181816] text-[#161615] dark:text-white border-t border-x border-[#E6E4DD] dark:border-[#262624] -mb-px'
+              : 'text-[#73716A] dark:text-[#8E8D86] hover:text-[#161615] dark:hover:text-white'
+          }">
+            ${escapeHtml(p.name)}
+          </button>
+        `;
+      }).join('');
+
+      const activeProduct = PRODUCTS.find(p => p.id === state.privacyProductId) || PRODUCTS[0];
+      contentEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#ECEAE4] dark:border-[#242421]">
+          <div>
+            <h3 class="text-lg font-bold text-[#161615] dark:text-[#F4F3EE]">${escapeHtml(activeProduct.name)} — Privacy Policy</h3>
+            <p class="text-xs font-mono text-[#73716A] dark:text-[#8E8D86] mt-0.5">${escapeHtml(activeProduct.packageId)} · ${escapeHtml(activeProduct.version)}</p>
+          </div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">
+            Lazy Developer Products
+          </span>
+        </div>
+        <p class="mt-4 text-sm sm:text-[15px] text-[#3F3E39] dark:text-[#C4C3BC] leading-relaxed">
+          ${escapeHtml(activeProduct.privacySummary)}
+        </p>
+        <p class="mt-4 text-xs text-[#73716A] dark:text-[#8E8D86]">
+          Questions or data requests for <span class="font-semibold text-[#161615] dark:text-[#E4E3DC]">${escapeHtml(activeProduct.name)}</span> can be emailed to
+          <a href="mailto:${SUPPORT_EMAIL}" class="text-[#C84B31] underline">${SUPPORT_EMAIL}</a>.
+        </p>
+      `;
+    }
+
+    function openProductModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      state.activeModalProductId = product.id;
+      state.activeModalTab = 'overview';
+
+      document.getElementById('modalArtwork').innerHTML = ARTWORK[product.id];
+      document.getElementById('modalCategory').textContent = product.type === 'game' ? 'Android Game' : 'Android App';
+      document.getElementById('modalVersion').textContent = product.version;
+      document.getElementById('modalPlatform').textContent = product.engine;
+      document.getElementById('modalTitle').textContent = product.name;
+      document.getElementById('modalTagline').textContent = product.tagline;
+      document.getElementById('modalPkgText').textContent = product.packageId;
+
+      const actionsEl = document.getElementById('modalActionLinks');
+      let linksHtml = '';
+      if (product.secondaryAction) {
+        linksHtml += `
+          <a href="${product.secondaryAction.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#DCDAD2] dark:border-[#2E2E2B] bg-white dark:bg-[#191917] hover:bg-[#F2F1EC] dark:hover:bg-[#222220] text-[#161615] dark:text-[#F4F3EE] text-xs font-semibold transition-colors">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i>
+            <span>${escapeHtml(product.secondaryAction.label)}</span>
+          </a>
+        `;
+      }
+      if (product.primaryAction.type === 'link') {
+        linksHtml += `
+          <a href="${product.primaryAction.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C84B31] hover:bg-[#AE3C24] text-white text-xs font-semibold transition-colors">
+            <span>${escapeHtml(product.primaryAction.label)}</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        `;
+      } else {
+        const subject = encodeURIComponent(`[Lazy Developer Products] ${product.name} Inquiry`);
+        linksHtml += `
+          <a href="mailto:${SUPPORT_EMAIL}?subject=${subject}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#161615] dark:bg-[#F4F3EE] hover:opacity-90 text-[#F8F7F4] dark:text-[#111110] text-xs font-semibold transition-opacity">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            <span>Email Support</span>
+          </a>
+        `;
+      }
+      actionsEl.innerHTML = linksHtml;
+
+      renderModalTab();
+      document.getElementById('productModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderModalTab() {
+      const product = PRODUCTS.find(p => p.id === state.activeModalProductId);
+      if (!product) return;
+
+      document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-modal-tab') === state.activeModalTab;
+        btn.className = active
+          ? 'modal-tab-btn pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#C84B31] text-[#161615] dark:text-white'
+          : 'modal-tab-btn pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#73716A] hover:text-[#161615] dark:text-[#8E8D86] dark:hover:text-white';
+      });
+
+      const body = document.getElementById('modalTabBody');
+      if (state.activeModalTab === 'overview') {
+        body.innerHTML = `
+          <ul class="space-y-2.5">
+            ${product.features.map(f => `
+              <li class="flex items-start gap-2.5 text-sm text-[#3F3E39] dark:text-[#C4C3BC]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#C84B31] shrink-0 mt-2"></span>
+                <span>${escapeHtml(f)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        `;
+      } else if (state.activeModalTab === 'specs') {
+        body.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${product.specs.map(s => `
+              <div class="rounded-lg bg-[#F8F7F4] dark:bg-[#111110] border border-[#E6E4DD] dark:border-[#262624] p-3">
+                <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#73716A] dark:text-[#8E8D86]">${escapeHtml(s.label)}</div>
+                <div class="mt-0.5 text-xs sm:text-sm font-semibold text-[#161615] dark:text-[#F4F3EE]">${escapeHtml(s.value)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="rounded-lg bg-[#F8F7F4] dark:bg-[#111110] border border-[#E6E4DD] dark:border-[#262624] p-4 text-sm text-[#3F3E39] dark:text-[#C4C3BC] leading-relaxed">
+            ${escapeHtml(product.privacySummary)}
+          </div>
+        `;
+      }
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      state.activeModalProductId = null;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderCatalogIndex();
+      renderProducts();
+      renderPrivacyHub();
+
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+        document.getElementById('mobileMenuIcon').setAttribute('data-lucide', isOpen ? 'menu' : 'x');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          document.getElementById('mobileMenuIcon').setAttribute('data-lucide', 'menu');
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => setFilter(btn.getAttribute('data-filter')));
+      });
+
+      // Delegated modal open from Catalog Index and Products Grid
+      document.getElementById('catalogIndex').addEventListener('click', e => {
+        const trigger = e.target.closest('[data-open-modal]');
+        if (trigger) openProductModal(trigger.getAttribute('data-open-modal'));
+      });
+
+      document.getElementById('productsGrid').addEventListener('click', e => {
+        const modalTrigger = e.target.closest('[data-open-modal]');
+        if (modalTrigger) {
+          openProductModal(modalTrigger.getAttribute('data-open-modal'));
+          return;
+        }
+        const supportTrigger = e.target.closest('[data-open-support]');
+        if (supportTrigger) {
+          const prod = PRODUCTS.find(p => p.id === supportTrigger.getAttribute('data-open-support'));
+          if (prod) {
+            document.getElementById('supportProduct').value = prod.name;
+            document.getElementById('supportTopic').value = 'Download / Install Help';
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Support form selected for ${prod.name}`);
+          }
+        }
+      });
+
+      document.getElementById('privacyTabs').addEventListener('click', e => {
+        const tab = e.target.closest('[data-privacy-id]');
+        if (!tab) return;
+        state.privacyProductId = tab.getAttribute('data-privacy-id');
+        renderPrivacyHub();
+      });
+
+      document.getElementById('copyPrivacyBtn').addEventListener('click', () => {
+        const p = PRODUCTS.find(item => item.id === state.privacyProductId) || PRODUCTS[0];
+        const text = `${p.name} (${p.packageId}) Privacy Policy — Lazy Developer Products\n\n${p.privacySummary}\n\nContact: ${SUPPORT_EMAIL}`;
+        copyText(text, `Copied ${p.name} privacy policy`);
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeProductModal);
+      document.getElementById('productModal').addEventListener('click', e => {
+        if (e.target.id === 'productModal') closeProductModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && state.activeModalProductId) closeProductModal();
+      });
+
+      document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeModalTab = btn.getAttribute('data-modal-tab');
+          renderModalTab();
+        });
+      });
+
+      document.getElementById('modalCopyPkgBtn').addEventListener('click', () => {
+        const prod = PRODUCTS.find(p => p.id === state.activeModalProductId);
+        if (prod) copyText(prod.packageId, `Copied ${prod.packageId}`);
+      });
+
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        copyText(SUPPORT_EMAIL, 'Support email copied');
+      });
+
+      document.getElementById('supportForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const product = document.getElementById('supportProduct').value;
+        const topic = document.getElementById('supportTopic').value;
+        const name = document.getElementById('supportName').value.trim();
+        const message = document.getElementById('supportMessage').value.trim();
+
+        if (!name || !message) {
+          showToast('Please enter your name and message.');
+          return;
+        }
+
+        const subject = `[${product}] ${topic} — from ${name}`;
+        const body = `Hi Lazy Developer Products,\n\nProduct: ${product}\nTopic: ${topic}\nFrom: ${name}\n\nMessage:\n${message}\n`;
+        state.lastDraftText = `To: ${SUPPORT_EMAIL}\nSubject: ${subject}\n\n${body}`;
+
+        const mailtoUrl = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        document.getElementById('supportSubjectPreview').textContent = `Subject: ${subject}`;
+        document.getElementById('mailtoLaunchBtn').setAttribute('href', mailtoUrl);
+        document.getElementById('supportResult').classList.remove('hidden');
+        showToast('Support email draft ready');
+      });
+
+      document.getElementById('copyDraftBtn').addEventListener('click', () => {
+        if (state.lastDraftText) {
+          copyText(state.lastDraftText, 'Support message copied');
+        }
+      });
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
